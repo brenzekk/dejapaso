@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panggilan Maugrim - Dejapaso</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght=600;800&family=Montserrat:wght=400;600&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #050a15;
+            color: #e0e5ec;
+            font-family: 'Montserrat', sans-serif;
+            overflow-x: hidden;
+
+            background-image:
+                radial-gradient(white, rgba(255, 255, 255, .2) 2px, transparent 40px),
+                radial-gradient(white, rgba(255, 255, 255, .15) 1px, transparent 30px),
+                radial-gradient(white, rgba(255, 255, 255, .1) 2px, transparent 40px);
+            background-size: 550px 550px, 350px 350px, 250px 250px;
+            background-position: 0 0, 40px 60px, 130px 270px;
+            animation: snowTurun 20s linear infinite;
+        }
+
+        @keyframes snowTurun {
+            0% {
+                background-position: 0px 0px, 40px 60px, 130px 270px;
+            }
+
+            100% {
+                background-position: 550px 550px, 390px 410px, 380px 520px;
+            }
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Cinzel', serif;
+            letter-spacing: 2px;
+        }
+
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .wolf-icon {
+            font-size: 4rem;
+            margin-bottom: 0.5rem;
+            filter: drop-shadow(0 0 10px rgba(176, 212, 255, 0.5));
+        }
+
+        #hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: #b0d4ff;
+            text-shadow: 0 0 15px rgba(176, 212, 255, 0.6);
+        }
+
+        #hero p {
+            font-size: 1.6rem;
+            font-weight: 600;
+            margin-bottom: 1.5rem;
+            color: #c9d6df;
+            max-width: 800px;
+            line-height: 1.5;
+        }
+
+        .scroll-down {
+            margin-top: 3rem;
+            font-size: 1rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            animation: bounce 2s infinite;
+            color: #8bb8e8;
+            text-transform: uppercase;
+        }
+
+        .glass-card {
+            background: rgba(16, 25, 43, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), inset 0 0 15px rgba(255, 255, 255, 0.05);
+            max-width: 700px;
+            width: 100%;
+            transition: transform 0.2s ease;
+        }
+
+        .glass-card h2 {
+            margin-bottom: 1.5rem;
+            color: #ffffff;
+            font-size: 2rem;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8);
+        }
+
+        .glass-card ol {
+            margin-left: 1.5rem;
+            line-height: 2;
+            font-size: 1.1rem;
+            text-align: left;
+            color: #d1e2f0;
+        }
+
+        /* Level Magic System - Interaktif */
+        .level-container {
+            display: none;
+            animation: fadeIn 0.6s ease-in-out forwards;
+        }
+
+        .level-container.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .level-indicator {
+            font-size: 1.2rem;
+            color: #8bb8e8;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .question-text {
+            font-size: 1.3rem;
+            margin-bottom: 1.5rem;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        /* Grid Pilihan Ganda Huruf */
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media(min-width: 600px) {
+            .options-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .opt-btn {
+            padding: 1rem;
+            font-size: 1rem;
+            font-family: 'Montserrat', sans-serif;
+            background: rgba(255, 255, 255, 0.05);
+            color: #e0e5ec;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: 0.2s ease;
+            text-align: left;
+        }
+
+        .opt-btn:hover {
+            background: rgba(176, 212, 255, 0.2);
+            border-color: #b0d4ff;
+            transform: scale(1.02);
+        }
+
+        /* Grid Pilihan Gambar (Narnia & Band) */
+        .image-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media(min-width: 500px) {
+            .image-grid {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        .img-card {
+            background: rgba(0, 0, 0, 0.3);
+            border: 2px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 0.5rem;
+            cursor: pointer;
+            transition: 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .img-card img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 6px;
+            background: #10192b;
+        }
+
+        .img-card span {
+            margin-top: 8px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #c9d6df;
+        }
+
+        .img-card:hover {
+            transform: translateY(-5px);
+            border-color: #8bb8e8;
+            box-shadow: 0 0 15px rgba(139, 184, 232, 0.4);
+        }
+
+        .reveal-box {
+            margin-top: 1rem;
+            font-family: 'Cinzel', serif;
+            font-size: 1.8rem;
+            color: #b0d4ff;
+            text-shadow: 0 0 10px rgba(176, 212, 255, 0.8);
+            font-weight: bold;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        input[type="text"] {
+            padding: 1rem;
+            font-size: 1.2rem;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            text-align: center;
+            width: 100%;
+            max-width: 350px;
+            background: rgba(0, 0, 0, 0.5);
+            color: #b0d4ff;
+            font-family: 'Montserrat', sans-serif;
+            outline: none;
+            transition: 0.3s;
+            box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.5);
+        }
+
+        input[type="text"]:focus {
+            border-color: #b0d4ff;
+            background: rgba(0, 0, 0, 0.8);
+            box-shadow: 0 0 15px rgba(176, 212, 255, 0.3);
+        }
+
+        /* Styling Code Snippet */
+        pre {
+            background: #0b132b;
+            padding: 1rem;
+            border-radius: 6px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            font-family: monospace;
+            font-size: 1.2rem;
+            color: #38bdf8;
+            margin-bottom: 1.5rem;
+            text-align: left;
+            width: 100%;
+            max-width: 350px;
+        }
+
+        button.submit-btn {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-family: 'Cinzel', serif;
+            font-weight: bold;
+            letter-spacing: 1px;
+            border: none;
+            border-radius: 6px;
+            background: linear-gradient(135deg, #4a6fa5, #16325b);
+            color: #ffffff;
+            cursor: pointer;
+            transition: 0.3s;
+            border: 1px solid #638abf;
+            box-shadow: 0 5px 15px rgba(22, 50, 91, 0.6);
+        }
+
+        button.submit-btn:hover {
+            transform: translateY(-2px);
+            background: linear-gradient(135deg, #638abf, #224373);
+            box-shadow: 0 8px 20px rgba(74, 111, 165, 0.6);
+        }
+
+        .error-text {
+            color: #ff6b6b;
+            margin-top: 10px;
+            font-weight: bold;
+            display: none;
+        }
+
+        .riddle-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            margin-bottom: 2rem;
+            text-align: left;
+            border-left: 3px solid #8bb8e8;
+            padding-left: 1rem;
+        }
+
+        /* Success Overlay */
+        #success-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(3, 8, 18, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: 0.6s ease-in-out;
+            flex-direction: column;
+        }
+
+        #success-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .success-content {
+            transform: scale(0.8) translateY(50px);
+            transition: 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            text-align: center;
+            background: radial-gradient(circle, rgba(176, 212, 255, 0.1) 0%, transparent 70%);
+            padding: 3rem;
+            border-radius: 50%;
+        }
+
+        #success-overlay.active .success-content {
+            transform: scale(1) translateY(0);
+        }
+
+        .success-content h1 {
+            font-size: 4rem;
+            color: #ffd700;
+            margin-bottom: 1rem;
+            text-shadow: 0 0 30px rgba(255, 215, 0, 0.6);
+        }
+
+        .success-content p {
+            font-size: 1.3rem;
+            color: #ffffff;
+            margin-bottom: 0.5rem;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            20%,
+            50%,
+            80%,
+            100% {
+                transform: translateY(0);
+            }
+
+            40% {
+                transform: translateY(-15px);
+            }
+
+            60% {
+                transform: translateY(-7px);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <section id="hero">
+        <div class="wolf-icon">🐺</div>
+        <h1>Hai Bocil STI & STF</h1>
+        <p>Emang yakin bakal diterima?</p>
+        <p>Kalau mau, masuklah ke hutan salju ini dan lakuin komitmen di bawah....</p>
+        <div class="scroll-down">↓ Turun ke Bawah ↓</div>
+    </section>
+
+    <section id="syarat">
+        <div class="glass-card">
+            <h2>📜 Komitmen</h2>
+            <ol>
+                <li>Tetep <i>bonding</i> di luar urusan per-UKM-an.</li>
+                <li>Buat discord untuk mabar / cerita / dll.</li>
+                <li>Menjaga nama baik Pasopati, Anjayyy 🏹</li>
+                <li>Ikut latihan rutin, (kalau lantik sieehhh EHEM).</li>
+                <li>Terakhir... jawab teka-teki sandi rahasia berikut ⤵</li>
+            </ol>
+        </div>
+    </section>
+
+    <section id="challenge-sec">
+        <div class="glass-card">
+            <h2>❄️ Ujian Magis</h2>
+            <br>
+
+            <div id="level1" class="level-container active">
+                <p class="level-indicator">Nomor 1</p>
+                <p class="question-text">1. Kenal ga nih siapa gue?</p>
+                <div class="options-grid">
+                    <button class="opt-btn" onclick="wrongAnswer(1)">A. Brandon Zeco Alexander</button>
+                    <button class="opt-btn" onclick="wrongAnswer(1)">B. Brandon Zecko Alexandre</button>
+                    <button class="opt-btn" onclick="nextLevel(1)">C. Brandon Zeko Alexander</button>
+                    <button class="opt-btn" onclick="wrongAnswer(1)">D. Brandon Zecko Alejandre</button>
+                </div>
+                <p id="error-1" class="error-text">Angin malam berbisik: "Bukan itu nama aslinya!" 🌬️</p>
+            </div>
+
+            <div id="level2" class="level-container">
+                <p class="level-indicator">Nomor 2</p>
+                <p class="question-text">2. Pas jadi danlap namanya siapa ya?</p>
+                <div class="image-grid">
+                    <div class="img-card" onclick="wrongAnswer(2)">
+                        <img src="aslan.webp" alt="Aslan">
+                        <span>Aslan</span>
+                    </div>
+                    <div class="img-card" onclick="wrongAnswer(2)">
+                        <img src="reepicheep.png" alt="Reepicheep">
+                        <span>Reepicheep</span>
+                    </div>
+                    <div class="img-card" onclick="wrongAnswer(2)">
+                        <img src="tumnus.webp" alt="Mr Tumnus">
+                        <span>Mr Tumnus</span>
+                    </div>
+                    <div class="img-card" onclick="selectMaugrim()">
+                        <img src="maugrim.png" alt="Maugrim">
+                        <span>Maugrim</span>
+                    </div>
+                </div>
+                <div id="maugrim-reveal" class="reveal-box" style="display: none;">🐺 Maugrim</div>
+                <p id="error-2" class="error-text">Serigala Narnia menggeram! Pilih gambar karakter yang benar! 🐾</p>
+            </div>
+
+            <div id="level3" class="level-container">
+                <p class="level-indicator">Nomor 3</p>
+                <p class="question-text">3. Apa band favorit gue?</p>
+                <div class="image-grid">
+                    <div class="img-card" onclick="selectNirvana()">
+                        <img src="nirvana.webp" alt="Nirvana">
+                        <span>Nirvana</span>
+                    </div>
+                    <div class="img-card" onclick="wrongAnswer(3)">
+                        <img src="queen.webp" alt="Queen">
+                        <span>Queen</span>
+                    </div>
+                    <div class="img-card" onclick="wrongAnswer(3)">
+                        <img src="skidrow.webp" alt="Skid Row">
+                        <span>Skid Row</span>
+                    </div>
+                    <div class="img-card" onclick="wrongAnswer(3)">
+                        <img src="greenday.webp" alt="Green Day">
+                        <span>Green Day</span>
+                    </div>
+                </div>
+                <div id="nirvana-reveal" class="reveal-box" style="display: none;">🎸 Nirvana</div>
+                <p id="error-3" class="error-text">Distorsi gitarnya sumbang! Coba tebak band yang bener. 🎧</p>
+            </div>
+
+            <div id="level4" class="level-container">
+                <p class="level-indicator">Nomor 4</p>
+                <p class="question-text">4. Apa nama angkatan gue di pasopati?</p>
+                <div class="input-group">
+                    <input type="text" id="input4" placeholder="Ketik nama angkatan...">
+                    <button class="submit-btn" onclick="checkTextAnswer(4, 'candravetra')">Lanjut 🗝️</button>
+                    <p id="error-4" class="error-text">Sandi angkatan salah! Gerbang Pasopati kokoh terkunci.</p>
+                </div>
+            </div>
+
+            <div id="level5" class="level-container">
+                <p class="level-indicator">Nomor 5</p>
+                <p class="question-text">5. Apa olahraga kesukaan gue?</p>
+                <div class="input-group">
+                    <input type="text" id="input5" placeholder="Masukkan nama olahraga...">
+                    <button class="submit-btn" onclick="checkTextAnswer(5, 'basket')">Lanjut 🗝️</button>
+                    <p id="error-5" class="error-text">Kurang tepat, bukan olahraga itu yang bikin keringetan! 🏀</p>
+                </div>
+            </div>
+
+            <div id="level6" class="level-container">
+                <p class="level-indicator">Nomor 6</p>
+                <p class="question-text">6. Gue dari SMA mana?</p>
+                <div class="input-group">
+                    <input type="text" id="input6" placeholder="Contoh: SMAN X Kota">
+                    <button class="submit-btn" onclick="checkTextAnswer(6, 'sman 5 bekasi')">Lanjut 🗝️</button>
+                    <p id="error-6" class="error-text">Salah almamater! Coba inget-inget lagi dari SMA mana. 🏫</p>
+                </div>
+            </div>
+
+            <div id="level7" class="level-container">
+                <p class="level-indicator">Nomor 7</p>
+                <p class="question-text">7. Senyawa golongan antibiotik β-laktam (seperti Penisilin) sangat rentan
+                    mengalami kerusakan strukturnya di dalam air akibat serangan nukleofil yang memutus ikatan amida
+                    siklik pada cincinnya. Reaksi penguraian obat akibat interaksi dengan molekul air ini disebut
+                    reaksi...</p>
+                <div class="input-group">
+                    <input type="text" id="input7" placeholder="Masukkan nama reaksi...">
+                    <button class="submit-btn" onclick="checkTextAnswer(7, 'hidrolisis')">Lanjut 🗝️</button>
+                    <p id="error-7" class="error-text">Struktur senyawanya runtuh! Jawaban kimiamu belum tepat. 🧪</p>
+                </div>
+            </div>
+
+            <div id="level8" class="level-container">
+                <p class="level-indicator">Nomor 8</p>
+                <p class="question-text">8. Perhatikan potongan kode berikut:</p>
+                <div class="input-group">
+                    <pre>int a = 5, b = 2;
+float c = a / b;</pre>
+                    <p class="question-text">Berapakah nilai yang tersimpan di dalam variabel 'c' setelah kode tersebut
+                        dieksekusi?</p>
+                    <input type="text" id="input8" placeholder="Masukkan angka jawaban...">
+                    <button class="submit-btn" onclick="checkTextAnswer(8, '2')">Lanjut 🗝️</button>
+                    <p id="error-8" class="error-text">Compile Error / Hasil keliru! Logika pembagian integer-mu salah.
+                        💻</p>
+                </div>
+            </div>
+
+            <div id="level9" class="level-container">
+                <p class="level-indicator">Nomor 9</p>
+                <p class="question-text">9. Nama lomba panahan terbesar di Indonesia yang pernah diselenggarakan di ITB?
+                </p>
+                <div class="input-group">
+                    <input type="text" id="input9" placeholder="Masukkan nama lomba...">
+                    <button class="submit-btn" onclick="checkTextAnswer(9, 'ganesha open')">Lanjut 🗝️</button>
+                    <p id="error-9" class="error-text">Busur panah meleset! Bukan itu nama lombanya. 🏹</p>
+                </div>
+            </div>
+
+            <div id="level10" class="level-container">
+                <p class="level-indicator">Nomor 10</p>
+                <p class="question-text">10. Di wisokto 2025 gue pernah daftar jadi panit apa?</p>
+                <div class="input-group">
+                    <input type="text" id="input10" placeholder="Masukkan nama divisi...">
+                    <button class="submit-btn" onclick="checkTextAnswer(10, 'pasben')">Ke Ujian Akhir 🗝️</button>
+                    <p id="error-10" class="error-text">Bukan divisi itu! Kodenya singkat padat. 🎭</p>
+                </div>
+            </div>
+
+            <div id="level11" class="level-container">
+                <p class="level-indicator">Ujian Magis Terakhir</p>
+
+                <div
+                    style="width: 100%; max-width: 380px; margin: 0 auto 1.5rem auto; border-radius: 8px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 4px 15px rgba(0,0,0,0.5);">
+                    <img src="muthu_ros.avif" alt="Muthu dan Ros" style="width: 100%; height: auto; display: block;">
+                </div>
+
+                <div class="riddle-text">
+                    <p>
+                        Uncle Muthu membuat <b>300</b> porsi Roti Canai di Koica. Tiba-tiba, datang si Ros dengan galak
+                        langsung menyita <b>45</b> porsi Roti Canai tersebut untuk dibawa ke laboratorium
+                        Farmasi.<br><br>
+                        Hitunglah sisa porsi Roti Canai yang ada di gedung Koica si Muthu! Berapakah hasilnya jika
+                        dinyatakan dalam <b>Bahasa Mesin (Hexadecimal)</b> untuk membuka KADO ini?
+                    </p>
+                </div>
+                <div class="input-group">
+                    <input type="text" id="answerInput" placeholder="Masukkan jawaban">
+                    <button class="submit-btn" onclick="checkFinalLevel()">Lepaskan Anak Panah! 🏹</button>
+                    <p id="error-11" class="error-text">Sandi salah! Hembusan angin salju menolak jawabanmu.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <div id="success-overlay">
+        <div class="success-content">
+            <h1>🎉 SAH! 🎉</h1>
+            <p>Musim dingin telah berakhir!</p>
+            <p>Selamat Dhean & Azwa, Anda resmi diterima jadi dejapaso!</p>
+        </div>
+    </div>
+
+    <script>
+        function wrongAnswer(lvl) {
+            document.getElementById(`error-${lvl}`).style.display = "block";
+            const card = document.querySelector(".glass-card");
+            card.style.transform = "translateX(-10px)";
+            setTimeout(() => card.style.transform = "translateX(10px)", 80);
+            setTimeout(() => card.style.transform = "translateX(-10px)", 160);
+            setTimeout(() => card.style.transform = "translateX(0)", 240);
+        }
+
+        function nextLevel(currentLvl) {
+            const currentDiv = document.getElementById(`level${currentLvl}`);
+            const nextDiv = document.getElementById(`level${currentLvl + 1}`);
+            currentDiv.style.opacity = "0";
+            setTimeout(() => {
+                currentDiv.classList.remove("active");
+                nextDiv.classList.add("active");
+            }, 400);
+        }
+
+        function selectMaugrim() {
+            document.getElementById("error-2").style.display = "none";
+            document.getElementById("maugrim-reveal").style.display = "block";
+            setTimeout(() => { nextLevel(2); }, 1500);
+        }
+
+        function selectNirvana() {
+            document.getElementById("error-3").style.display = "none";
+            document.getElementById("nirvana-reveal").style.display = "block";
+            setTimeout(() => { nextLevel(3); }, 1500);
+        }
+
+        // Fungsi reusable untuk mengecek semua soal bertipe isian teks
+        function checkTextAnswer(lvl, correctAnswer) {
+            const input = document.getElementById(`input${lvl}`);
+            if (input.value.trim().toLowerCase() === correctAnswer) {
+                document.getElementById(`error-${lvl}`).style.display = "none";
+                nextLevel(lvl);
+            } else {
+                wrongAnswer(lvl);
+                input.value = "";
+            }
+        }
+
+        function checkFinalLevel() {
+            const inputElement = document.getElementById("answerInput");
+            let userAnswer = inputElement.value.trim().toLowerCase();
+            if (userAnswer === "0xff" || userAnswer === "ff") {
+                document.getElementById("error-11").style.display = "none";
+                document.getElementById("success-overlay").classList.add("active");
+            } else {
+                wrongAnswer(11);
+                inputElement.value = "";
+            }
+        }
+    </script>
+</body>
+
+</html>
